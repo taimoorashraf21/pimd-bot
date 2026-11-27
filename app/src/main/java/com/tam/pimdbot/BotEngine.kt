@@ -6,7 +6,7 @@ import android.os.PowerManager
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.Random
+import kotlin.random.Random
 
 /**
  * The bot itself: a state machine running on its own thread inside the
