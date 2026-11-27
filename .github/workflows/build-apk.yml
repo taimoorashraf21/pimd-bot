@@ -1,0 +1,46 @@
+name: Build PIMD Bot APK
+
+# Builds on every push to main (no manual trigger needed) and publishes the
+# debug APK to a "debug-latest" release so it can be downloaded without
+# signing in to GitHub. Uses setup-gradle instead of the Gradle wrapper so
+# no gradle-wrapper.jar binary is needed in the repo.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pimd-bot-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debug-latest
+          name: PIMD Bot debug APK
+          files: app/build/outputs/apk/debug/app-debug.apk
