@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PIMD Bot</string>
+    <string name="accessibility_service_description">PIMD Bot taps the Party in My Dorm game screen for you, so it can play parties automatically. It only taps buttons you calibrated — it never reads passwords or other apps.</string>
+    <string name="checklist_title">1. Setup checklist</string>
+    <string name="calibration_title">2. Calibration — tap each target once inside the game</string>
+    <string name="settings_title">3. Settings</string>
+    <string name="run_title">4. Run</string>
+    <string name="log_title">Bot log</string>
+</resources>
