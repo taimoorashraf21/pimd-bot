@@ -52,7 +52,7 @@ class BotEngine(
     @Volatile
     private var running = false
     private var worker: Thread? = null
-    private val random = Random()
+    private val random = Random.Default
 
     @SuppressLint("WakelockTimeout")
     @Suppress("DEPRECATION")
